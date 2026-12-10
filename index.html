@@ -21,8 +21,8 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/anek-latin-100-800-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-garamond-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css?v=1795072276">
-<link rel="stylesheet" href="assets/iar-house.css?v=1795072276">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=1796898145">
+<link rel="stylesheet" href="assets/iar-house.css?v=1796898145">
 <style>
 /* the cross-document crossfade now lives in iar-house.css, on every page */
 
@@ -52,9 +52,9 @@ img{display:block;max-width:100%}
    won and kept the old full-bleed padding. Two rules for one bar is how that
    happens. Only the mask path below needs to differ, because this page sits a
    directory above the stylesheet. */
-.mark{width:36px;aspect-ratio:716/478;display:block;background:currentColor;
-  -webkit-mask:url('assets/mark-badger.png') no-repeat center/contain;
-  mask:url('assets/mark-badger.png') no-repeat center/contain}
+.mark{width:36px;aspect-ratio:1052/706;display:block;background:currentColor;
+  -webkit-mask:url('assets/mark-wordmark.webp') no-repeat center/contain;
+  mask:url('assets/mark-wordmark.webp') no-repeat center/contain}
 .nav{display:flex;gap:var(--s5)}
 .nav a{position:relative;padding-block:var(--s0)}
 .nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
@@ -324,7 +324,11 @@ img{display:block;max-width:100%}
    box, which includes the padding, so the stage has to be offset itself. The
    strip that opens up is the hero's own near-black and it sits exactly under
    the opaque bone bar, so it is never seen. */
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;
+/* --tick is the dot row's own height and --foot is what the phone keeps below
+   the picture for the copy and the dots. Neither is a spacing decision, so
+   neither is typed as a number where a spacing audit would have to guess. */
+.hero{--tick:24px;--foot:16rem;
+  position:relative;min-height:100svh;display:grid;align-items:end;
   padding-top:var(--bar);
   overflow:hidden;isolation:isolate;background:#0B0C0E;color:#EDE9E0}
 .hero-stage{position:absolute;inset:var(--bar) 0 0;z-index:0}
@@ -341,9 +345,9 @@ img{display:block;max-width:100%}
 @keyframes hero-drift{from{transform:scale(1.02)}to{transform:scale(1.09)}}
 
 /* The veil comes from the corner the copy sits in, so the far side stays clean.
-   It fields from the RIGHT because that is where the copy went — all three men
-   stand centre or left of centre, and the words were landing on the convertible
-   driver's chest. Measured on all four frames at the 97th percentile under the
+   It fields from the RIGHT because that is where the copy went — in every frame
+   that carries words the man stands centre or left of centre, so bottom-left was
+   landing the headline on his chest. Measured at the 97th percentile under the
    copy: the headline sits at 4.15–5.27:1 against chalk where it needs 3.0, and
    the smaller sub and button at 7.5–11.3:1 where they need 4.5. So the veil did
    not have to be strengthened to move — only mirrored. */
@@ -364,11 +368,11 @@ img{display:block;max-width:100%}
 .hero::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(to top,rgba(8,9,11,.34) 0%,rgba(8,9,11,0) 16%)}
 
-/* The campaign frame hides the page's copy on a desktop, so while it is on
-   screen there are no words to protect and the veil comes off entirely. */
+/* The three banner frames hide the page's copy while the whole banner shows,
+   so there are no words to protect and the veil comes off entirely. */
 .hero::after{transition:opacity .6s var(--settle)}
 
-/* All five copy blocks are stacked in the same cell and only one is shown, so
+/* All six copy blocks are stacked in the same cell and only one is shown, so
    the bar never changes height as the frames turn. The outgoing block leaves
    before the incoming one arrives, which is why the fade out is quicker than
    the fade in: two blocks visible at once for even a moment reads as a fault. */
@@ -421,6 +425,15 @@ img{display:block;max-width:100%}
       rgb(var(--veil) / .68) 0%,  rgb(var(--veil) / .64) 64%,
       rgb(var(--veil) / .29) 86%, rgb(var(--veil) / 0)   92%)}
 }
+
+/* A frame whose photograph already carries the wordmark takes no copy of its
+   own WHILE THE WHOLE BANNER IS SHOWING. The test is the viewport's ratio, not
+   its width: the stage crops to fill, so a tall window at 1024 or a tablet held
+   upright shaves the lettering clean off a 16:9 banner, and hiding the copy by
+   width would have left those screens with no words at all. Below the
+   threshold a crop taken off the model is served instead, which has no
+   lettering to lose, and the block comes back to carry the banner's words. */
+@media(min-aspect-ratio:8/5){.hero-copy--asis{display:none}}
 
 /* WHERE THE BLOCK SITS
    Centred, and inset from the edge by more than the page gutter, so the words
@@ -480,7 +493,7 @@ html:not(.js) .hero-act{opacity:1}
    pseudo-element inside a transparent hit area. As a 2px-tall button these were
    nearly untappable on a phone (WCAG 2.5.8 asks 24px minimum; a thumb wants
    more). Nothing changes visually. */
-.hero-ticks button{position:relative;width:2.1rem;height:24px;cursor:pointer}
+.hero-ticks button{position:relative;width:2.1rem;height:var(--tick);cursor:pointer}
 .hero-ticks button::after{content:'';position:absolute;left:0;right:0;
   top:calc(50% - 1px);height:2px;background:rgba(237,233,224,.34);
   transition:background-color .5s var(--settle)}
@@ -488,11 +501,10 @@ html:not(.js) .hero-act{opacity:1}
 .hero-ticks button:hover::after{background:rgba(237,233,224,.7)}
 
 /* ---------- which side the words take ----------
-   On a wide screen the copy sits RIGHT. Every one of the three men stands
-   centre or left of centre in his frame, so bottom-left put the headline
-   across the convertible driver's chest. Bottom-right is car door and dark
-   window on one frame, stair treads on the second, and trousers and blurred
-   towers on the third — nobody's face, in any of them.
+   On a wide screen the copy sits RIGHT. Every man stands centre or left of
+   centre in his frame, so bottom-left put the headline across his chest.
+   Bottom-right is backdrop, stair treads or blurred towers — nobody's face,
+   in any of them.
 
    Right-aligned rather than left-aligned inside a right-hand block: a ragged
    right edge floating in the middle of the frame reads as a mistake, a hard
@@ -537,7 +549,14 @@ html:not(.js) .hero-act{opacity:1}
      picture and the copy, so the gap changed with whichever slide was showing
      and the last one pushed its button off the screen. Top aligned, the slack
      collects at the foot where the dots live. */
-  .hero{align-content:start}
+  /* AND THERE IS NO SLACK TO COLLECT ANY MORE.
+     A full screen of height against a 4:5 picture and two lines of copy left
+     whatever was over as a band of the hero's own near-black: 192px of it on a
+     390 handset, a fifth of the screen saying nothing at all. The hero is now
+     as tall as what is in it, with a foot just deep enough to hold the dot row,
+     and the two doors below come up to meet it instead. The button cannot fall
+     off the bottom because the picture is still capped by --foot above. */
+  .hero{align-content:start;min-height:auto}
   /* 4:5 is the frames' own shape, so nothing is scaled. But a wide phone is
      also a SHORT one — 4:5 of 430px is 538px of picture, and the screen has
      less height to give, not more. So the stage is capped at what is left once
@@ -558,13 +577,12 @@ html:not(.js) .hero-act{opacity:1}
      here: the floor is the promise, the ceiling is only a preference. */
   .hero-stage{position:relative;inset:auto;width:100%;aspect-ratio:4/5;
     min-height:110vw;
-    max-height:calc(100svh - var(--bar) - 19.5rem)}
-  /* Which end of the picture to sacrifice, decided per frame. Two of these
-     keep their point at the FOOT, so the overflow comes off their heads: the
-     cuff signature on the striped frame, the brass feet under the swatch
-     stands. The other two are the opposite and are marked --objy:top — the
-     buttons falling into the box, and the model's FACE in the convertible,
-     which is the one thing on this page that must never be cut. */
+    max-height:calc(100svh - var(--bar) - var(--foot))}
+  /* Which end of the picture to sacrifice, decided per frame. Most keep their
+     point at the FOOT, so the overflow comes off the top: the cuff signature on
+     the striped frame, the brass feet under the swatch stands, the shoes on the
+     three banners. One is the opposite and is marked --objy:top — the buttons
+     falling into the house box, which are the whole subject of that frame. */
   .hero-frame img{object-position:center var(--objy,bottom)}
   .hero-frame.is-on img{animation:none;transform:none}
   /* the veil earned its keep when the type sat on the picture. It doesn't now */
@@ -572,7 +590,16 @@ html:not(.js) .hero-act{opacity:1}
   /* the copy is tightened here so the picture and the whole of the call to
      action still land inside one screen */
   .hero-copy{gap:var(--s2);padding:var(--s4) var(--gut) var(--s5)}
-  .hero-sub{margin-top:0}
+  /* THE SECOND LINE DOES NOT TRAVEL.
+     All five blocks sit in the same grid cell, so the hero reserves the height
+     of the TALLEST of them on every frame. Two of the five carry a headline
+     and a sentence under it; the three banner frames carry a kicker and a
+     button. That difference was 147px of the hero's own near-black showing
+     under the banner frames, which is what the house was looking at and asking
+     about. Dropping the sentence on a phone takes 62px off the reserve and so
+     62px off all five. The headline and the button, which is what the frame is
+     for, both stay, and the sentence is still read on every wider screen. */
+  .hero-sub{display:none}
   .hero-act{margin-top:var(--s0)}
   /* On a phone the copy has its own ground below the picture, so the per frame
      placement is undone: every block sits the same way and the measured column
@@ -605,7 +632,18 @@ html:not(.js) .hero-act{opacity:1}
   .hero-copy.is-right{justify-items:start;text-align:left}
   .hero-copy.is-right .hero-sub,.hero-copy.is-right .hero-line{margin-left:0}
   .hero-line,.hero-sub{max-width:none}
-  .hero-ticks{bottom:clamp(1.2rem,4vw,2rem)}
+  /* The dots live INSIDE the block's reserve now rather than on a foot of
+     their own below it. They sit right of the button, which is left aligned
+     and 165px wide against the 168px the five dots need, so on the two frames
+     whose copy fills the reserve they share the line and on the three banner
+     frames they stand in space that was empty anyway. */
+  .hero-ticks{bottom:var(--s3)}
+  /* Shorter marks, because they now share a line with the button on the two
+     frames whose copy fills the reserve. At 2.1rem the five of them and their
+     gaps came to 200px and on a 375px screen that put them 3px into the
+     button; at 1.6rem they come to 160 and clear it by 37. The hit area stays
+     25.6 by 24, which is still above the 24px minimum a thumb is owed. */
+  .hero-ticks button{width:1.6rem}
 }
 
 /* A SHORT PHONE, NOT A NARROW ONE
@@ -853,7 +891,7 @@ html:not(.js) .hero-act{opacity:1}
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top label">
-  <a class="markwrap" href="index.html" aria-label="I Am Ratan, home"><span class="mk" aria-hidden="true"><span class="mk-letters"></span><span class="mk-badger"><i class="mk-body"></i><i class="mk-head"></i></span></span></a>
+  <a class="markwrap" href="index.html" aria-label="I Am Ratan, home"><span class="mk" aria-hidden="true"><span class="mk-letters"></span></span></a>
   <nav class="nav">
     <a href="index.html" aria-current="page">Home</a>
     <a href="shop.html">Shop</a>
@@ -877,59 +915,60 @@ html:not(.js) .hero-act{opacity:1}
        landscape one squeezed. -->
   <section class="hero" data-band="hero" data-ink="light" aria-label="Autumn winter 2025">
     <div class="hero-stage">
-      <figure class="hero-frame is-on" style="--objy:top">
-        <picture data-pic="hero1.picture">
-          <source media="(min-width:820px)" srcset="images/hero/conv-wide.webp">
-          <img src="images/hero/conv-tall.webp" alt="A cream shirt, worn open, in a parked convertible"
-            fetchpriority="high" decoding="async">
-        </picture>
-      </figure>
-      <figure class="hero-frame" style="--objy:top">
-        <picture data-pic="hero2.picture">
-          <source media="(min-width:820px)" srcset="images/hero/jet-wide.webp">
-          <img src="images/hero/jet-tall.webp" alt="A navy shirt folded into the house box, engraved buttons suspended above it"
-            loading="lazy" decoding="async">
-        </picture>
-      </figure>
-      <figure class="hero-frame">
-        <picture data-pic="hero3.picture">
-          <source media="(min-width:820px)" srcset="images/hero/news-wide.webp">
-          <img src="images/hero/news-tall.webp" alt="A blue striped shirt, the house signature embroidered at the cuff"
-            loading="lazy" decoding="async">
-        </picture>
-      </figure>
-      <!-- The house's campaign banner, used as delivered: on a desktop the whole
-           composite shows, lettering and all, and the page's own copy stands
-           aside while it is on screen — two headlines on one screen is a shouting
-           match. A phone gets only the main photograph out of it (a four-frame
-           collage in a tall crop is soup), so the normal copy panel below stays.
-           This frame replaced the navy cuff macro: its subject IS the signature
-           cuff, and the garment-forward answer to "the eye goes to the model"
-           still stands — the face here is cropped at the lips by design. -->
-      <figure class="hero-frame">
-        <picture data-pic="hero4.picture">
-          <source media="(min-width:820px)" srcset="images/hero/campaign-wide.webp">
-          <img src="images/hero/campaign-tall.webp" alt="A claret shirt with cloth swatches and engraved buttons set before it"
-            loading="lazy" decoding="async">
-        </picture>
-      </figure>
-      <!-- The only frame in the set with the shirt actually worn, which is why
-           it closes the sequence. It sits last rather than beside frame three
-           on purpose: both are the same blue stripe, and two of one cloth in a
-           row reads as a repeat rather than a range.
+      <!-- The house's three campaign banners, used as delivered. Each already
+           carries the wordmark and BESPOKE SHIRTS set into the photograph, so on
+           a desktop the page's own copy stands aside: two lockups on one screen
+           is a shouting match, and the banner wins that argument because it was
+           composed to.
 
-           Its composition suits the bar better than any of the others: the left
-           third is an empty navy panel, which is exactly where the copy sits, so
-           the words land on ground rather than on cloth. -->
+           A phone gets a 4:5 crop taken off the model, which is also the crop
+           that leaves the lettering behind — at 375px wide the set wordmark
+           would be forty pixels tall and unreadable. So the copy block comes
+           back on a phone, carrying the banner's own words rather than new ones
+           invented for it. -->
+<figure class="hero-frame is-on">
+        <picture data-pic="hero1.picture">
+          <source media="(min-aspect-ratio:8/5)" srcset="images/hero/chair-wide.webp">
+          <source media="(min-width:820px)" srcset="images/hero/chair-mid.webp">
+          <img src="images/hero/chair-tall.webp" alt="A man seated in a low chair in a pale pink shirt" fetchpriority="high" decoding="async">
+        </picture>
+      </figure>
+<figure class="hero-frame">
+        <picture data-pic="hero2.picture">
+          <source media="(min-aspect-ratio:8/5)" srcset="images/hero/linen-wide.webp">
+          <source media="(min-width:820px)" srcset="images/hero/linen-mid.webp">
+          <img src="images/hero/linen-tall.webp" alt="A man in a sand linen shirt and trousers, seen through a skylight" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+<figure class="hero-frame">
+        <picture data-pic="hero3.picture">
+          <source media="(min-aspect-ratio:8/5)" srcset="images/hero/walk-wide.webp">
+          <source media="(min-width:820px)" srcset="images/hero/walk-mid.webp">
+          <img src="images/hero/walk-tall.webp" alt="A man standing still in a navy shirt while a crowd blurs past him" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+<figure class="hero-frame" style="--objy:top">
+        <picture data-pic="hero4.picture">
+          <source media="(min-width:820px)" srcset="images/hero/jet-wide.webp">
+          <img src="images/hero/jet-tall.webp" alt="A navy shirt folded into the house box, engraved buttons suspended above it" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+<figure class="hero-frame">
+        <picture data-pic="hero5.picture">
+          <source media="(min-width:820px)" srcset="images/hero/news-wide.webp">
+          <img src="images/hero/news-tall.webp" alt="A blue striped shirt, the house signature embroidered at the cuff" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+
     </div>
 
-    <!-- One copy block per frame, because one line of copy across four different
+    <!-- One copy block per frame, because one line of copy across five different
          photographs makes four of them illustrations of a sentence about the
          fifth. Each block says what its own picture is about.
 
          The side each block sits on is measured, not chosen: edge energy across
          the thirds of every frame says the quiet space is on the RIGHT in frame
-         one and on the LEFT in the other four, so the words go where the
+         one and on the LEFT in the other two that carry words, so the words go where the
          photograph is empty and the garment is never covered.
 
          These words are ours. The copy document supplies no home page, which is
@@ -937,48 +976,37 @@ html:not(.js) .hero-act{opacity:1}
          makes elsewhere: the engraved button, the tone on tone signature and the
          thirty measurements are all on the product and bespoke pages. -->
 
-    <div class="hero-copy is-right is-on" data-copy="0" style="--veil:19 17 16;--copyx:12%;--copyw:26vw">
-      <p class="hero-kicker"><span data-slot="hero1.kicker">Autumn winter 2025</span></p>
-      <h1 class="hero-line" data-slot="hero1.line">
-        <span class="ln"><span>Shirts that</span></span>
-        <span class="ln"><span>speak silence.</span></span>
-      </h1>
-      <p class="hero-sub"><span data-slot="hero1.note"><span data-cloths>Twenty-seven</span> cloths, cut in five sizes,
-        finished by hand.</span></p>
+    <div class="hero-copy is-on hero-copy--asis" data-copy="0">
+      <p class="hero-kicker"><span data-slot="hero1.kicker">Bespoke shirts</span></p>
       <p class="hero-act"><a class="cta" href="shop.html">See the range</a></p>
     </div>
-
-    <div class="hero-copy" data-copy="1" aria-hidden="true" style="--veil:10 15 26;--copyx:9%;--copyw:46vw">
-      <p class="hero-kicker"><span data-slot="hero2.kicker">The house box</span></p>
-      <h1 class="hero-line" data-slot="hero2.line">
+    <div class="hero-copy hero-copy--asis" data-copy="1" aria-hidden="true">
+      <p class="hero-kicker"><span data-slot="hero2.kicker">Bespoke shirts</span></p>
+      <p class="hero-act"><a class="cta" href="shop.html">See the range</a></p>
+    </div>
+    <div class="hero-copy hero-copy--asis" data-copy="2" aria-hidden="true">
+      <p class="hero-kicker"><span data-slot="hero3.kicker">Bespoke shirts</span></p>
+      <p class="hero-act"><a class="cta" href="shop.html">See the range</a></p>
+    </div>
+    <div class="hero-copy" data-copy="3" aria-hidden="true" style="--veil:10 15 26;--copyx:9%;--copyw:46vw">
+      <p class="hero-kicker"><span data-slot="hero4.kicker">The house box</span></p>
+      <h1 class="hero-line" data-slot="hero4.line">
         <span class="ln"><span>It arrives with</span></span>
         <span class="ln"><span>our name on it.</span></span>
       </h1>
-      <p class="hero-sub"><span data-slot="hero2.note">Every button engraved around its rim, every box
+      <p class="hero-sub"><span data-slot="hero4.note">Every button engraved around its rim, every box
         packed by the house that made the shirt.</span></p>
       <p class="hero-act"><a class="cta" href="house.html">The house</a></p>
     </div>
-
-    <div class="hero-copy" data-copy="2" aria-hidden="true" style="--veil:1 17 33;--copyx:9%;--copyy:-18%;--copyw:36vw">
-      <p class="hero-kicker"><span data-slot="hero3.kicker">The signature</span></p>
-      <h1 class="hero-line" data-slot="hero3.line">
+    <div class="hero-copy" data-copy="4" aria-hidden="true" style="--veil:1 17 33;--copyx:9%;--copyy:-18%;--copyw:36vw">
+      <p class="hero-kicker"><span data-slot="hero5.kicker">The signature</span></p>
+      <h1 class="hero-line" data-slot="hero5.line">
         <span class="ln"><span>Embroidered</span></span>
         <span class="ln"><span>tone on tone.</span></span>
       </h1>
-      <p class="hero-sub"><span data-slot="hero3.note">At the cuff, in its own colour, where only the
+      <p class="hero-sub"><span data-slot="hero5.note">At the cuff, in its own colour, where only the
         person wearing it will ever look.</span></p>
       <p class="hero-act"><a class="cta" href="shop.html">See the range</a></p>
-    </div>
-
-    <div class="hero-copy" data-copy="3" aria-hidden="true" style="--veil:37 6 8;--copyx:9%;--copyy:-5%;--copyw:30vw">
-      <p class="hero-kicker"><span data-slot="hero4.kicker">The cloth</span></p>
-      <h1 class="hero-line" data-slot="hero4.line">
-        <span class="ln"><span>By weight,</span></span>
-        <span class="ln"><span>not by eye.</span></span>
-      </h1>
-      <p class="hero-sub"><span data-slot="hero4.note">Weave, weight and drape are settled long before
-        a single shirt is cut.</span></p>
-      <p class="hero-act"><a class="cta" href="shop.html">See the cloths</a></p>
     </div>
 
     <div class="hero-ticks" role="tablist" aria-label="Change the frame">
@@ -986,6 +1014,7 @@ html:not(.js) .hero-act{opacity:1}
       <button type="button" role="tab" aria-selected="false" aria-label="Frame 2"></button>
       <button type="button" role="tab" aria-selected="false" aria-label="Frame 3"></button>
       <button type="button" role="tab" aria-selected="false" aria-label="Frame 4"></button>
+      <button type="button" role="tab" aria-selected="false" aria-label="Frame 5"></button>
     </div>
     <span class="camp-cue" aria-hidden="true">Scroll</span>
   </section>
@@ -1157,10 +1186,10 @@ html:not(.js) .hero-act{opacity:1}
   </div>
 </footer>
 
-<script src="assets/store.js?v=1795072276"></script>
-<script src="assets/house.js?v=1795072276"></script>
-<script src="assets/catalogue.js?v=1795072276"></script>
-<script src="assets/site.js?v=1795072276"></script>
+<script src="assets/store.js?v=1796898145"></script>
+<script src="assets/house.js?v=1796898145"></script>
+<script src="assets/catalogue.js?v=1796898145"></script>
+<script src="assets/site.js?v=1796898145"></script>
 <script>
 (function(){
   'use strict';
@@ -1293,7 +1322,7 @@ html:not(.js) .hero-act{opacity:1}
   document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
-<script defer src="assets/track.js?v=1795072276"></script>
+<script defer src="assets/track.js?v=1796898145"></script>
 <script>
 /* the seller details the e-commerce rules require, printed only once the house
    has actually given them — see Store.sellerHTML */
@@ -1303,6 +1332,6 @@ var p=document.createElement('p');p.className='label muted';
 p.style.cssText='grid-column:1/-1;margin:var(--s2) 0 0;line-height:1.7;text-transform:none;letter-spacing:.04em';
 p.innerHTML=h;f.appendChild(p);});})();
 </script>
-<script src="assets/nav.js?v=1795072276"></script>
+<script src="assets/nav.js?v=1796898145"></script>
 </body>
 </html>

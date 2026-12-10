@@ -87,11 +87,11 @@ p{margin:0 0 1.05em;max-width:64ch}
 .head-in{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
   padding:var(--s2) var(--gut);max-width:var(--max);margin-inline:auto}
 .mark{display:block;background-color:currentColor;flex:none;
-  -webkit-mask:url('mark-badger.png') no-repeat center/contain;
-  mask:url('mark-badger.png') no-repeat center/contain;
-  width:clamp(32px,2.8vw,42px);aspect-ratio:716/478}
-.mark--monogram{-webkit-mask-image:url('mark-monogram.webp');
-  mask-image:url('mark-monogram.webp');aspect-ratio:1430/620}
+  -webkit-mask:url('mark-wordmark.webp') no-repeat center/contain;
+  mask:url('mark-wordmark.webp') no-repeat center/contain;
+  width:clamp(32px,2.8vw,42px);aspect-ratio:1052/706}
+.mark--monogram{-webkit-mask-image:url('mark-wordmark.webp');
+  mask-image:url('mark-wordmark.webp');aspect-ratio:1052/706}
 .nav{display:flex;gap:var(--s5);align-items:center}
 .nav a{position:relative;padding-block:var(--s0)}
 /* the chalk line: snapped along its length, never faded */

@@ -9,8 +9,8 @@
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/anek-latin-100-800-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css?v=1795072276">
-<link rel="stylesheet" href="assets/iar-house.css?v=1795072276">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=1796898145">
+<link rel="stylesheet" href="assets/iar-house.css?v=1796898145">
 <style>
 /* ---------- THE DESK ----------
    A control room, not a dashboard. The first question it answers is "what
@@ -654,7 +654,7 @@ tr.lift{opacity:.4}
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top label">
-  <a class="markwrap" href="index.html" aria-label="I Am Ratan, home"><span class="mk" aria-hidden="true"><span class="mk-letters"></span><span class="mk-badger"><i class="mk-body"></i><i class="mk-head"></i></span></span></a>
+  <a class="markwrap" href="index.html" aria-label="I Am Ratan, home"><span class="mk" aria-hidden="true"><span class="mk-letters"></span></span></a>
   <nav class="nav"><a href="shop.html">The shop</a></nav>
   <span class="muted" id="who"></span>
 </header>
@@ -671,9 +671,9 @@ tr.lift{opacity:.4}
     <div class="over-card"></div></div>
 </main>
 
-<script src="assets/shots.js?v=1795072276"></script>
-<script src="assets/admin.js?v=1795072276"></script>
-<script src="assets/iar-house.js?v=1795072276"></script>
+<script src="assets/shots.js?v=1796898145"></script>
+<script src="assets/admin.js?v=1796898145"></script>
+<script src="assets/iar-house.js?v=1796898145"></script>
 <script>
 (function () {
   'use strict';
@@ -2552,22 +2552,24 @@ tr.lift{opacity:.4}
      designed to go. The placeholders are the page's own words, so the house
      can see what it is replacing without opening the site. */
   var HOME = [
-    ['hero1', 'The hero, frame 1', 'images/hero/conv-tall.webp', [
-      ['kicker', 'Small line above', 'Autumn winter 2025'],
-      ['line',   'The headline',     'Shirts that / speak silence.'],
-      ['note',   'The line under it','Twenty-seven cloths, cut in five sizes, finished by hand.']]],
-    ['hero2', 'The hero, frame 2', 'images/hero/jet-tall.webp', [
+    /* Frames one to three are the house's own banners. The wordmark and the
+       words are set into the photograph itself, so there is no headline to
+       edit: on a wide screen the page shows no copy over them at all, and the
+       one line below is what a phone sees under the cropped picture. */
+    ['hero1', 'The hero, frame 1', 'images/hero/chair-tall.webp', [
+      ['kicker', 'The line under it, on phones', 'Bespoke shirts']]],
+    ['hero2', 'The hero, frame 2', 'images/hero/linen-tall.webp', [
+      ['kicker', 'The line under it, on phones', 'Bespoke shirts']]],
+    ['hero3', 'The hero, frame 3', 'images/hero/walk-tall.webp', [
+      ['kicker', 'The line under it, on phones', 'Bespoke shirts']]],
+    ['hero4', 'The hero, frame 4', 'images/hero/jet-tall.webp', [
       ['kicker', 'Small line above', 'The house box'],
       ['line',   'The headline',     'It arrives with / our name on it.'],
       ['note',   'The line under it','Every button engraved around its rim, every box packed by the house that made the shirt.']]],
-    ['hero3', 'The hero, frame 3', 'images/hero/news-tall.webp', [
+    ['hero5', 'The hero, frame 5', 'images/hero/news-tall.webp', [
       ['kicker', 'Small line above', 'The signature'],
       ['line',   'The headline',     'Embroidered / tone on tone.'],
       ['note',   'The line under it','At the cuff, in its own colour, where only the person wearing it will ever look.']]],
-    ['hero4', 'The hero, frame 4', 'images/hero/campaign-tall.webp', [
-      ['kicker', 'Small line above', 'The cloth'],
-      ['line',   'The headline',     'By weight, / not by eye.'],
-      ['note',   'The line under it','Weave, weight and drape are settled long before a single shirt is cut.']]],
     ['door1', 'The first door: the shop', 'images/hero/rtw-tall.webp', [
       ['kicker', 'Small line above', 'Ready to order'],
       ['name',   'Name',             'Ready to Wear'],
@@ -2646,7 +2648,7 @@ tr.lift{opacity:.4}
     ['Bespoke', 'bespoke.html', [
       ['bespoke.mtm',  'Made to Measure',                  'images/bespoke/made-to-measure.webp'],
       ['bespoke.wm',   'Wardrobe Management',              'images/bespoke/wardrobe-management.webp'],
-      ['bespoke.cuff', 'The signature at the cuff',        'images/cuff-monogram.webp']]],
+      ['bespoke.cuff', 'The signature at the cuff',        'images/bespoke/cuff-wordmark.webp']]],
     ['About us', 'house.html', [
       ['about.open',     'The opening photograph',         'images/about/open-tall.webp'],
       ['about.strip1',   'The strip, first frame',         'images/about/strip-1.webp'],

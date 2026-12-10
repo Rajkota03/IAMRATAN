@@ -94,3 +94,9 @@ images/journal/road.webp
 # The served frames are derived into images/set/<slug>/ with their tiers.
 new-shots
 new-photography
+
+# the local preview config: a dev-only file, never part of the site
+.claude
+
+# the brand masters: for the house and its printers, not for the website
+brand

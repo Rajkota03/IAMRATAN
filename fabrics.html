@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The cloth book · I Am Ratan</title>
+<link rel="canonical" href="https://www.iamratan.co.in/fabrics.html">
+<meta name="description" content="The fabric catalogue for bespoke. Browse the cloths the house is cutting now, see each weave at full size, and bring the numbers to your consultation.">
+<meta name="theme-color" content="#EDE9E0">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="I Am Ratan">
+<meta property="og:title" content="The cloth book · I Am Ratan">
+<meta property="og:description" content="The fabric catalogue for bespoke. Browse the cloths the house is cutting now.">
+<meta property="og:image" content="https://www.iamratan.co.in/images/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://www.iamratan.co.in/images/og-card.jpg">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="icon" href="assets/favicon-16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/anek-latin-100-800-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=1796898145">
+<link rel="stylesheet" href="assets/iar-house.css?v=1796898145">
+<style>
+/* ---------- THE CLOTH BOOK ----------
+   The house system says it at the top of iar-house.css: the chrome is a
+   workroom and the cloth is the colour. So this page adds no colour of its
+   own and no ornament. What it does add is structure, because the first pass
+   was twenty nine identical boxes in a row, which is the thing bespoke.html's
+   own stylesheet warns against in writing: "Nothing led, nothing was bigger
+   than anything else." What answers that here is the weight of the plates
+   themselves against a quiet ground, not headings cutting them into groups.
+
+   The plates were supplied at 1536x1024. They are served at 720 for the card
+   and 1400 for the full view: on a weave this dense the quality setting barely
+   moves the file (66 to 78 moved one houndstooth from 122K to 140K) while the
+   width moves it a great deal. Nothing is cropped and nothing is filtered. */
+
+:root{
+  --book:1180px;              /* the book's measure, narrower than the site's */
+  --plate:rgba(26,28,30,.10); /* the edge of a swatch, not a border round it  */
+}
+
+/* ---------- the opening ---------- */
+.fh{padding-top:var(--clear);padding-bottom:var(--sy)}
+.fh .wrap{max-width:var(--book)}
+/* The opening is words only. It carried an index of the weaves on the right;
+   the rail below does the same job and follows you down the page, so the
+   index was a second control for one decision. The two that remain sit side
+   by side rather than stacked, because stacked they used half the screen and
+   left the other half empty. Their last lines share a footing. */
+.fh-in{display:grid;gap:var(--s3)}
+@media (min-width:900px){
+  /* The title gets the wider column and a narrower gutter: an even split put
+     "book" on a line of its own, which is not a line break anybody chose. */
+  .fh-in{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+    column-gap:var(--s6);row-gap:0;align-items:end}
+  .fh-in .lede{margin-top:0;padding-bottom:.35em}
+}
+.fh h1{margin:var(--s1) 0 0}
+.fh .lede{margin:var(--s4) 0 0;color:var(--muted);text-wrap:pretty}
+
+/* ---------- the rail ----------
+   Pills were wrong: this house speaks in hairlines and letterspaced mono, and
+   the only "selected" mark anywhere on the site is the underline the nav puts
+   under the page you are on. The rail now says the same thing the same way. */
+.sift{position:sticky;top:var(--bar);z-index:20;background:var(--room);
+  border-block:1px solid var(--hair)}
+.sift-in{max-width:var(--book);margin-inline:auto;padding-inline:var(--gut);
+  padding-block:var(--s2);display:flex;flex-wrap:wrap;align-items:baseline;
+  gap:var(--s1) var(--s4)}
+.sift-set{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s5)}
+.sift button{font:inherit;font-family:var(--mono);font-size:.6875rem;
+  letter-spacing:.14em;text-transform:uppercase;cursor:pointer;color:var(--muted);
+  background:none;border:0;border-bottom:1px solid transparent;
+  padding:var(--s2) 0;transition:color .2s,border-color .2s}
+.sift button:hover{color:var(--ink)}
+.sift button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.sift button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sift-n{margin:0 0 0 auto;font-family:var(--mono);font-size:.625rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:860px){.sift-n{display:none}}
+
+/* ---------- the book ----------
+   One sequence, in the house's own numbering. It was five titled chapters;
+   stacking the cloths by weave put every dark fine weave in a block at the
+   foot of the page and broke a catalogue into five short ones. Running the
+   numbers straight through mixes the colour down the grid and leaves the
+   weaves to the index and the rail, which is where choosing belongs. */
+.chs{max-width:var(--book);margin-inline:auto;padding-inline:var(--gut);
+  padding-block:var(--sy);scroll-margin-top:calc(var(--bar) + var(--s6))}
+
+/* ---------- the plates ----------
+   Tight columns to group a row, a wide gutter between rows to separate them.
+   That is the rhythm of a swatch book and it is what a single even gap was
+   missing. */
+.book{list-style:none;margin:0;padding:0;display:grid;
+  gap:var(--s6) var(--s4);grid-template-columns:1fr}
+/* Counted rather than left to auto-fill. At three columns each plate is 377px
+   rather than the 277px auto-fill was giving, which is the difference between
+   seeing a micro check and guessing at it. Twenty nine cloths leave two on the
+   last row; that reads as a book running out, which it is, and is cheaper than
+   either stretching a plate or holding a cloth back to make the sum come out. */
+@media (min-width:560px){.book{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:900px){.book{grid-template-columns:repeat(3,1fr)}}
+.sw[hidden]{display:none}
+.sw-a{display:block;color:inherit;text-decoration:none}
+.sw-plate{display:block;overflow:hidden;background:var(--under);
+  box-shadow:inset 0 0 0 1px var(--plate)}
+.sw-plate img{display:block;width:100%;height:auto;aspect-ratio:3/2;
+  object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.25,1)}
+/* the frame holds still and the cloth moves inside it, which is what leaning
+   in over a swatch book actually looks like */
+.sw-a:hover .sw-plate img,
+.sw-a:focus-visible .sw-plate img{transform:scale(1.03)}
+.sw-a:focus-visible .sw-plate{outline:2px solid var(--ink);outline-offset:3px}
+
+/* The code leads and the name follows, the way an entry in a swatch book is
+   written, because the number is the thing a client quotes on the telephone.
+   The first pass pushed the two to opposite ends of the card with a hole in
+   between, which is a flex default rather than a decision. */
+.sw-cap{display:block;margin-top:var(--s2);padding-top:var(--s2);
+  border-top:1px solid var(--hair)}
+.sw-id{display:block;font-family:var(--mono);font-size:.625rem;
+  letter-spacing:.14em;color:var(--muted)}
+.sw-n{display:block;margin-top:var(--s0);font-size:.9375rem;line-height:1.35}
+.sw-a:hover .sw-n{text-decoration:underline;text-underline-offset:.22em}
+
+
+/* ---------- keeping a cloth ----------
+   The page used to ask the visitor to write numbers down. That is the house's
+   work, not theirs. A cloth is kept with one tap, the choice survives a reload,
+   and the whole list travels to the consultation form. No gold, no badge, no
+   tray sliding up from the floor: a mono word under the name, which is the
+   same voice everything else on this page speaks in. */
+.sw{display:flex;flex-direction:column}
+/* It was muted ten-pixel type on no ground, which is how the site sets a
+   CAPTION. Nobody presses a caption. It is a bordered control now, in the same
+   language as .cta elsewhere, and the added state is the filled one: a glance
+   down the grid shows what is in the bag without reading a word. */
+.sw-keep{align-self:start;margin-top:var(--s2);display:inline-flex;
+  align-items:center;justify-content:center;min-height:2.75rem;
+  padding:var(--s1) var(--s4);font:inherit;font-family:var(--mono);
+  font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;
+  cursor:pointer;color:var(--ink);background:none;border:1px solid var(--hair);
+  transition:background-color .2s var(--settle),border-color .2s var(--settle),
+             color .2s var(--settle)}
+.sw-keep:hover{background:var(--ink);border-color:var(--ink);color:var(--room)}
+.sw-keep[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);
+  color:var(--room)}
+.sw-keep:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* The kept cloth carries the mark itself, so a glance down the grid shows the
+   shortlist without reading a word. :has() only, because the button sits after
+   the plate in the DOM and a sibling combinator cannot reach back to it. A
+   browser without :has() loses the outline and keeps everything else. */
+.sw:has(.sw-keep[aria-pressed="true"]) .sw-plate{
+  box-shadow:inset 0 0 0 1px var(--plate), 0 0 0 1px var(--ink)}
+
+/* ---------- the way into the bag ----------
+   It replaces the plain count rather than sitting beside it: one number in the
+   rail, and pressing it is how you get to what it counts. Filled, because a
+   hairline box on a bone ground is a thing people look straight past, and this
+   is the only control in the rail that leads anywhere.
+
+   Every selector here is .sift .bagbtn and not .bagbtn, which is not fussiness:
+   .sift button above is (0,1,1) and a lone class is (0,1,0), so the filter
+   buttons' rule was winning and stripping this one's colour, ground and border
+   back to a muted word. That is why the cart could not be seen. Do not
+   shorten these. */
+.sift .bagbtn{display:inline-flex;align-items:center;gap:var(--s2);
+  margin:0 0 0 auto;font:inherit;font-family:var(--mono);font-size:.625rem;
+  letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+  color:#EDE9E0;background:var(--claret);border:1px solid var(--claret);
+  padding:var(--s2) var(--s4);min-height:2.75rem;
+  transition:border-color .25s var(--settle),background-color .25s var(--settle)}
+.sift .bagbtn[hidden]{display:none}
+.sift .bagbtn:hover{background:var(--ink);border-color:var(--ink)}
+.sift .bagbtn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.bagbtn-ico{width:.8125rem;height:.8125rem;flex:none;fill:none;
+  stroke:currentColor;stroke-width:1.3}
+/* with a bag running, the plain count is the thing that gives way */
+.sift-in:has(.bagbtn:not([hidden])) .sift-n{display:none}
+@media (max-width:620px){.sift .bagbtn{margin-left:0}}
+
+/* ---------- the bag ----------
+   Pinned to the right edge at the full height. A <dialog> again, so the
+   backdrop, the escape key and the focus trap are the browser's work and not
+   three home-made versions of each.
+
+   The sliding is a class added one frame after showModal, because a transition
+   needs a from as well as a to and a dialog has no from until it is open.
+   Closing waits for the same length before calling close(), so the panel
+   leaves the way it arrived. */
+.bag{position:fixed;inset:0 0 0 auto;margin:0;
+  width:min(27rem,100vw);max-width:none;height:100%;max-height:none;
+  border:0;border-left:1px solid var(--hair);padding:0;
+  background:var(--room);color:var(--ink);overflow:hidden;
+  transform:translateX(100%);transition:transform .34s var(--swing)}
+.bag[open]{transform:translateX(100%)}
+.bag.bag--in[open]{transform:translateX(0)}
+.bag::backdrop{background:rgba(26,28,30,.5);opacity:0;
+  transition:opacity .34s var(--settle)}
+.bag.bag--in::backdrop{opacity:1}
+.bag-in{height:100%;overflow-y:auto;overscroll-behavior:contain;
+  padding:var(--s4) var(--s4) var(--s6)}
+.bag-head{display:flex;align-items:center;gap:var(--s3);
+  margin:0 0 var(--s4)}
+.bag-head .label{margin:0}
+.bag-x{margin-left:auto;display:inline-flex;align-items:center;
+  justify-content:center;width:2.25rem;height:2.25rem;flex:none;cursor:pointer;
+  color:var(--ink);background:none;border:1px solid var(--hair)}
+.bag-x:hover{border-color:var(--ink)}
+.bag-x:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.bag-x svg{width:.875rem;height:.875rem;fill:none;stroke:currentColor;
+  stroke-width:1.4}
+
+.bag-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
+.bag-row{display:flex;align-items:center;gap:var(--s3)}
+.bag-plate{display:block;width:4rem;flex:none;aspect-ratio:3/2;
+  background:var(--under);box-shadow:inset 0 0 0 1px var(--plate)}
+.bag-plate img{display:block;width:100%;height:100%;object-fit:cover}
+.bag-txt{min-width:0}
+.bag-id{display:block;font-family:var(--mono);font-size:.625rem;
+  letter-spacing:.14em;color:var(--muted)}
+.bag-nm{display:block;margin-top:var(--s0);font-size:.9375rem;line-height:1.35}
+.bag-rm{margin-left:auto;flex:none;font:inherit;font-family:var(--mono);
+  font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;
+  cursor:pointer;color:var(--muted);background:none;border:0;
+  padding:var(--s1) 0 var(--s1) var(--s2)}
+.bag-rm:hover{color:var(--ink)}
+.bag-rm:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.bag-none{margin:0;color:var(--muted);font-size:.9375rem;line-height:1.6}
+.bag-none[hidden]{display:none}
+
+.bag-book{margin:var(--s5) 0 0;padding-top:var(--s5);
+  border-top:1px solid var(--hair)}
+.bag-book[hidden]{display:none}
+.bag-h{margin:0;font-size:1.25rem;line-height:1.25;font-weight:400}
+.bag-say{margin:var(--s2) 0 var(--s4);color:var(--muted);
+  font-size:.9375rem;line-height:1.6}
+
+@media (prefers-reduced-motion:reduce){
+  .bag,.bag::backdrop{transition:none}
+}
+
+/* ---------- on colour ---------- */
+/* No bottom padding here. The band below already carries a full step inside
+   itself, and the two stacked were leaving 216px of nothing between the last
+   line of small print and the next heading. */
+.caveat{max-width:var(--book);margin-inline:auto;padding-inline:var(--gut)}
+.caveat-in{border-top:1px solid var(--hair);padding-top:var(--s4);display:grid;
+  gap:var(--s2)}
+@media (min-width:760px){
+  .caveat-in{grid-template-columns:1fr 2fr;column-gap:var(--sy);row-gap:0}
+}
+.caveat p{margin:0;color:var(--muted);max-width:58ch;font-size:.875rem}
+
+/* ---------- the full view ----------
+   A dialog, so the browser gives us the backdrop, the escape key and the focus
+   trap rather than us writing three worse versions of them. The width is
+   driven by the viewport HEIGHT as well, because the plate is 3:2 and a laptop
+   is short; capping the height instead would crop the fold, and the fold is
+   the composition. */
+.view{width:min(96vw,1100px,calc((100svh - 9rem) * 3 / 2));
+  max-width:none;border:0;padding:0;background:var(--room);color:var(--ink)}
+.view::backdrop{background:rgba(26,28,30,.84)}
+.view-plate{display:block;width:100%;height:auto;aspect-ratio:3/2;
+  object-fit:cover;background:var(--under)}
+.view-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);
+  padding:var(--s4)}
+.view-t{margin:0}
+.view-meta{margin:0;font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted)}
+.view-n{margin:var(--s0) 0 0;font-size:1.0625rem}
+.view-act{margin-left:auto;display:flex;align-items:center;gap:var(--s2)}
+.view-x,.view-step{font:inherit;cursor:pointer;color:var(--ink);background:none;
+  border:1px solid var(--hair);border-radius:50%;width:2.25rem;height:2.25rem;
+  display:grid;place-items:center;transition:border-color .2s}
+.view-x:hover,.view-step:hover{border-color:var(--ink)}
+.view-step:disabled{opacity:.28;cursor:default}
+.view-x svg,.view-step svg{width:.875rem;height:.875rem;fill:none;
+  stroke:currentColor;stroke-width:1.5}
+.view-x{position:absolute;top:var(--s3);right:var(--s3);background:var(--room);
+  border-color:transparent}
+@media (max-width:620px){
+  .view-act{margin-left:0;width:100%}
+  .view-act .cta{flex:1;text-align:center}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .sw-plate img{transition:none}
+  .sw-a:hover .sw-plate img,
+  .sw-a:focus-visible .sw-plate img{transform:none}
+}
+</style>
+</head>
+<body data-no-grounds>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top label">
+  <a class="markwrap" href="index.html" aria-label="I Am Ratan, home"><span class="mk" aria-hidden="true"><span class="mk-letters"></span></span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="bespoke.html" aria-current="page">Bespoke</a>
+    <a href="house.html">About us</a>
+  </nav>
+  <div class="top-end">
+    <a href="account.html" class="nav-acc">Sign in</a>
+    <a href="account.html?register" class="nav-reg">Register</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="fh">
+    <div class="wrap">
+      <p class="label muted rise"><a href="bespoke.html">Bespoke</a></p>
+      <div class="fh-in">
+        <h1 class="display rise d1">The cloth book</h1>
+        <p class="lede rise d1">The cloths the house is cutting now, photographed
+          close enough to judge the weave. Open any one to see it at full size,
+          and keep the ones you want on the table when you come in.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="sift" hidden>
+    <div class="sift-in">
+      <div class="sift-set" id="sift" role="group" aria-label="Filter by weave">
+        <button type="button" data-fam="all" aria-pressed="true">All</button>
+        <button type="button" data-fam="gingham" aria-pressed="false">Gingham &amp; check</button>
+        <button type="button" data-fam="houndstooth" aria-pressed="false">Houndstooth</button>
+        <button type="button" data-fam="melange" aria-pressed="false">Melange</button>
+        <button type="button" data-fam="weave" aria-pressed="false">Fine weave</button>
+        <button type="button" data-fam="denim" aria-pressed="false">Denim</button>
+      </div>
+      <p class="sift-n" id="siftN" aria-live="polite"></p>
+      <button class="bagbtn" type="button" id="bagOpen" hidden
+              aria-haspopup="dialog" aria-controls="bag">
+        <svg class="bagbtn-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M3 5h10l-.8 9.2a1 1 0 0 1-1 .8H4.8a1 1 0 0 1-1-.8Z"/>
+          <path d="M5.8 5V3.6a2.2 2.2 0 0 1 4.4 0V5"/>
+        </svg>
+        <span id="keptN" aria-live="polite"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="chs" id="chs">
+    <ol class="book">
+      <li class="sw" data-fam="weave">
+        <a class="sw-a" href="images/fabric/ratan-020-full.webp"
+           data-id="RATAN-020" data-name="Deep Black" data-fam="Fine weave">
+          <span class="sw-plate"><img src="images/fabric/ratan-020.webp"
+            width="720" height="480" alt="deep black lower fabric with one soft diagonal fold" decoding="async" fetchpriority="high"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-020</span>
+            <span class="sw-n">Deep Black</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-020" data-name="Deep Black">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="weave">
+        <a class="sw-a" href="images/fabric/ratan-021-full.webp"
+           data-id="RATAN-021" data-name="Espresso Fine Weave" data-fam="Fine weave">
+          <span class="sw-plate"><img src="images/fabric/ratan-021.webp"
+            width="720" height="480" alt="espresso fine weave fabric with one soft diagonal fold" decoding="async" fetchpriority="high"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-021</span>
+            <span class="sw-n">Espresso Fine Weave</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-021" data-name="Espresso Fine Weave">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="melange">
+        <a class="sw-a" href="images/fabric/ratan-010-full.webp"
+           data-id="RATAN-010" data-name="Charcoal Melange" data-fam="Melange">
+          <span class="sw-plate"><img src="images/fabric/ratan-010.webp"
+            width="720" height="480" alt="charcoal melange fabric with one soft diagonal fold" decoding="async" fetchpriority="high"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-010</span>
+            <span class="sw-n">Charcoal Melange</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-010" data-name="Charcoal Melange">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="melange">
+        <a class="sw-a" href="images/fabric/ratan-005-full.webp"
+           data-id="RATAN-005" data-name="Indigo Blue Melange" data-fam="Melange">
+          <span class="sw-plate"><img src="images/fabric/ratan-005.webp"
+            width="720" height="480" alt="indigo blue melange fabric with one soft diagonal fold" decoding="async" fetchpriority="high"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-005</span>
+            <span class="sw-n">Indigo Blue Melange</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-005" data-name="Indigo Blue Melange">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="weave">
+        <a class="sw-a" href="images/fabric/ratan-014-full.webp"
+           data-id="RATAN-014" data-name="Charcoal Fine Weave" data-fam="Fine weave">
+          <span class="sw-plate"><img src="images/fabric/ratan-014.webp"
+            width="720" height="480" alt="charcoal fine weave fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-014</span>
+            <span class="sw-n">Charcoal Fine Weave</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-014" data-name="Charcoal Fine Weave">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="weave">
+        <a class="sw-a" href="images/fabric/ratan-030-full.webp"
+           data-id="RATAN-030" data-name="Deep Brown Fine Weave" data-fam="Fine weave">
+          <span class="sw-plate"><img src="images/fabric/ratan-030.webp"
+            width="720" height="480" alt="deep brown fine weave fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-030</span>
+            <span class="sw-n">Deep Brown Fine Weave</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-030" data-name="Deep Brown Fine Weave">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="melange">
+        <a class="sw-a" href="images/fabric/ratan-009-full.webp"
+           data-id="RATAN-009" data-name="Slate Navy Melange" data-fam="Melange">
+          <span class="sw-plate"><img src="images/fabric/ratan-009.webp"
+            width="720" height="480" alt="slate navy melange fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-009</span>
+            <span class="sw-n">Slate Navy Melange</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-009" data-name="Slate Navy Melange">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="weave">
+        <a class="sw-a" href="images/fabric/ratan-022-full.webp"
+           data-id="RATAN-022" data-name="Taupe Brown Fine Weave" data-fam="Fine weave">
+          <span class="sw-plate"><img src="images/fabric/ratan-022.webp"
+            width="720" height="480" alt="taupe brown fine weave fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-022</span>
+            <span class="sw-n">Taupe Brown Fine Weave</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-022" data-name="Taupe Brown Fine Weave">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="weave">
+        <a class="sw-a" href="images/fabric/ratan-013-full.webp"
+           data-id="RATAN-013" data-name="Black Fine Weave" data-fam="Fine weave">
+          <span class="sw-plate"><img src="images/fabric/ratan-013.webp"
+            width="720" height="480" alt="black fine weave fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-013</span>
+            <span class="sw-n">Black Fine Weave</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-013" data-name="Black Fine Weave">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="weave">
+        <a class="sw-a" href="images/fabric/ratan-027-full.webp"
+           data-id="RATAN-027" data-name="Mocha Fine Weave" data-fam="Fine weave">
+          <span class="sw-plate"><img src="images/fabric/ratan-027.webp"
+            width="720" height="480" alt="mocha fine weave fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-027</span>
+            <span class="sw-n">Mocha Fine Weave</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-027" data-name="Mocha Fine Weave">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="weave">
+        <a class="sw-a" href="images/fabric/ratan-029-full.webp"
+           data-id="RATAN-029" data-name="Camel Fine Weave" data-fam="Fine weave">
+          <span class="sw-plate"><img src="images/fabric/ratan-029.webp"
+            width="720" height="480" alt="camel fine weave fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-029</span>
+            <span class="sw-n">Camel Fine Weave</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-029" data-name="Camel Fine Weave">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="weave">
+        <a class="sw-a" href="images/fabric/ratan-028-full.webp"
+           data-id="RATAN-028" data-name="Dusty Taupe Fine Weave" data-fam="Fine weave">
+          <span class="sw-plate"><img src="images/fabric/ratan-028.webp"
+            width="720" height="480" alt="dusty taupe fine weave fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-028</span>
+            <span class="sw-n">Dusty Taupe Fine Weave</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-028" data-name="Dusty Taupe Fine Weave">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="weave">
+        <a class="sw-a" href="images/fabric/ratan-026-full.webp"
+           data-id="RATAN-026" data-name="Steel Grey Fine Weave" data-fam="Fine weave">
+          <span class="sw-plate"><img src="images/fabric/ratan-026.webp"
+            width="720" height="480" alt="steel grey fine weave fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-026</span>
+            <span class="sw-n">Steel Grey Fine Weave</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-026" data-name="Steel Grey Fine Weave">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="houndstooth">
+        <a class="sw-a" href="images/fabric/ratan-011-full.webp"
+           data-id="RATAN-011" data-name="Brown Houndstooth" data-fam="Houndstooth">
+          <span class="sw-plate"><img src="images/fabric/ratan-011.webp"
+            width="720" height="480" alt="brown houndstooth fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-011</span>
+            <span class="sw-n">Brown Houndstooth</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-011" data-name="Brown Houndstooth">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="weave">
+        <a class="sw-a" href="images/fabric/ratan-023-full.webp"
+           data-id="RATAN-023" data-name="Sage Fine Weave" data-fam="Fine weave">
+          <span class="sw-plate"><img src="images/fabric/ratan-023.webp"
+            width="720" height="480" alt="sage fine weave fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-023</span>
+            <span class="sw-n">Sage Fine Weave</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-023" data-name="Sage Fine Weave">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="houndstooth">
+        <a class="sw-a" href="images/fabric/ratan-012-full.webp"
+           data-id="RATAN-012" data-name="Maroon Houndstooth" data-fam="Houndstooth">
+          <span class="sw-plate"><img src="images/fabric/ratan-012.webp"
+            width="720" height="480" alt="maroon houndstooth fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-012</span>
+            <span class="sw-n">Maroon Houndstooth</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-012" data-name="Maroon Houndstooth">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="denim">
+        <a class="sw-a" href="images/fabric/ratan-003-full.webp"
+           data-id="RATAN-003" data-name="Mirage Blue Denim" data-fam="Denim">
+          <span class="sw-plate"><img src="images/fabric/ratan-003.webp"
+            width="720" height="480" alt="mirage blue denim fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-003</span>
+            <span class="sw-n">Mirage Blue Denim</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-003" data-name="Mirage Blue Denim">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="houndstooth">
+        <a class="sw-a" href="images/fabric/ratan-016-full.webp"
+           data-id="RATAN-016" data-name="Blue Houndstooth" data-fam="Houndstooth">
+          <span class="sw-plate"><img src="images/fabric/ratan-016.webp"
+            width="720" height="480" alt="blue houndstooth fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-016</span>
+            <span class="sw-n">Blue Houndstooth</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-016" data-name="Blue Houndstooth">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="gingham">
+        <a class="sw-a" href="images/fabric/ratan-008-full.webp"
+           data-id="RATAN-008" data-name="Mid Blue Micro Check" data-fam="Gingham and check">
+          <span class="sw-plate"><img src="images/fabric/ratan-008.webp"
+            width="720" height="480" alt="mid blue micro check fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-008</span>
+            <span class="sw-n">Mid Blue Micro Check</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-008" data-name="Mid Blue Micro Check">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="gingham">
+        <a class="sw-a" href="images/fabric/ratan-001-full.webp"
+           data-id="RATAN-001" data-name="Navy Micro Gingham" data-fam="Gingham and check">
+          <span class="sw-plate"><img src="images/fabric/ratan-001.webp"
+            width="720" height="480" alt="navy micro gingham fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-001</span>
+            <span class="sw-n">Navy Micro Gingham</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-001" data-name="Navy Micro Gingham">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="weave">
+        <a class="sw-a" href="images/fabric/ratan-018-full.webp"
+           data-id="RATAN-018" data-name="Silver Grey Fine Weave" data-fam="Fine weave">
+          <span class="sw-plate"><img src="images/fabric/ratan-018.webp"
+            width="720" height="480" alt="silver grey fine weave fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-018</span>
+            <span class="sw-n">Silver Grey Fine Weave</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-018" data-name="Silver Grey Fine Weave">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="melange">
+        <a class="sw-a" href="images/fabric/ratan-004-full.webp"
+           data-id="RATAN-004" data-name="Silver Grey Melange" data-fam="Melange">
+          <span class="sw-plate"><img src="images/fabric/ratan-004.webp"
+            width="720" height="480" alt="silver grey melange fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-004</span>
+            <span class="sw-n">Silver Grey Melange</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-004" data-name="Silver Grey Melange">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="weave">
+        <a class="sw-a" href="images/fabric/ratan-017-full.webp"
+           data-id="RATAN-017" data-name="Sand Beige Fine Weave" data-fam="Fine weave">
+          <span class="sw-plate"><img src="images/fabric/ratan-017.webp"
+            width="720" height="480" alt="sand beige fine weave fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-017</span>
+            <span class="sw-n">Sand Beige Fine Weave</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-017" data-name="Sand Beige Fine Weave">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="gingham">
+        <a class="sw-a" href="images/fabric/ratan-002-full.webp"
+           data-id="RATAN-002" data-name="Lime Micro Gingham" data-fam="Gingham and check">
+          <span class="sw-plate"><img src="images/fabric/ratan-002.webp"
+            width="720" height="480" alt="lime micro gingham fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-002</span>
+            <span class="sw-n">Lime Micro Gingham</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-002" data-name="Lime Micro Gingham">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="gingham">
+        <a class="sw-a" href="images/fabric/ratan-007-full.webp"
+           data-id="RATAN-007" data-name="Sage Green Micro Check" data-fam="Gingham and check">
+          <span class="sw-plate"><img src="images/fabric/ratan-007.webp"
+            width="720" height="480" alt="sage green micro check fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-007</span>
+            <span class="sw-n">Sage Green Micro Check</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-007" data-name="Sage Green Micro Check">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="weave">
+        <a class="sw-a" href="images/fabric/ratan-024-full.webp"
+           data-id="RATAN-024" data-name="Sky Blue Fine Weave" data-fam="Fine weave">
+          <span class="sw-plate"><img src="images/fabric/ratan-024.webp"
+            width="720" height="480" alt="sky blue fine weave fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-024</span>
+            <span class="sw-n">Sky Blue Fine Weave</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-024" data-name="Sky Blue Fine Weave">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="houndstooth">
+        <a class="sw-a" href="images/fabric/ratan-015-full.webp"
+           data-id="RATAN-015" data-name="Pink Houndstooth" data-fam="Houndstooth">
+          <span class="sw-plate"><img src="images/fabric/ratan-015.webp"
+            width="720" height="480" alt="pink houndstooth fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-015</span>
+            <span class="sw-n">Pink Houndstooth</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-015" data-name="Pink Houndstooth">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="gingham">
+        <a class="sw-a" href="images/fabric/ratan-006-full.webp"
+           data-id="RATAN-006" data-name="Light Blue Micro Gingham" data-fam="Gingham and check">
+          <span class="sw-plate"><img src="images/fabric/ratan-006.webp"
+            width="720" height="480" alt="light blue micro gingham fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-006</span>
+            <span class="sw-n">Light Blue Micro Gingham</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-006" data-name="Light Blue Micro Gingham">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+      <li class="sw" data-fam="weave">
+        <a class="sw-a" href="images/fabric/ratan-025-full.webp"
+           data-id="RATAN-025" data-name="Cream Fine Weave" data-fam="Fine weave">
+          <span class="sw-plate"><img src="images/fabric/ratan-025.webp"
+            width="720" height="480" alt="cream fine weave fabric with one soft diagonal fold" loading="lazy" decoding="async"></span>
+          <span class="sw-cap">
+            <span class="sw-id">RATAN-025</span>
+            <span class="sw-n">Cream Fine Weave</span>
+          </span>
+        </a>
+        <button class="sw-keep" type="button" aria-pressed="false"
+          data-id="RATAN-025" data-name="Cream Fine Weave">
+          <span class="sw-keep-t">Add</span>
+        </button>
+      </li>
+    </ol>
+  </div>
+
+  <div class="caveat">
+    <div class="caveat-in">
+      <p class="label muted">On colour</p>
+      <p>A photograph of cloth is a guide and not a match. Screens differ, and so
+        does the light in a room. For anything you are choosing between, ask the
+        house for a cutting and judge it where the shirt will be worn.</p>
+    </div>
+  </div>
+
+  <section class="band band--under band--tight">
+    <div class="wrap" style="text-align:center">
+      <p class="label muted rise">Next</p>
+      <h2 class="h1 rise d1" style="max-width:16ch;margin:var(--s1) auto var(--s3)">
+        Bring it to the table.</h2>
+      <p class="rise d1" style="color:var(--muted);max-width:44ch;margin-inline:auto">
+        The cloths you keep travel with you to the form. We will have them ready,
+        with their weight and their hand, on the day you come in to be measured.</p>
+      <p class="rise d2" style="margin-top:var(--s5)">
+        <a class="cta cta--fill" href="bespoke.html#book">Book a consultation</a></p>
+    </div>
+  </section>
+
+</main>
+
+<dialog class="view" id="view" aria-labelledby="viewName">
+  <button class="view-x" type="button" id="viewX" aria-label="Close">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+  </button>
+  <img class="view-plate" id="viewImg" alt="" width="1400" height="933" decoding="async">
+  <div class="view-bar">
+    <div class="view-t">
+      <p class="view-meta" id="viewMeta"></p>
+      <p class="view-n" id="viewName"></p>
+    </div>
+    <div class="view-act">
+      <button class="view-step" type="button" id="viewPrev" aria-label="Previous cloth">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2L4 8l6 6"/></svg>
+      </button>
+      <button class="view-step" type="button" id="viewNext" aria-label="Next cloth">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2l6 6-6 6"/></svg>
+      </button>
+      <button class="cta" type="button" id="viewKeep" aria-pressed="false">Add this cloth</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ---------- the cloth bag ----------
+     A <dialog>, like the full view above, so the browser gives us the
+     backdrop, the escape key and the focus trap rather than three home-made
+     versions of each. It is pinned to the right edge and the full height; the
+     sliding is a class, added a frame after showModal so the transition has a
+     from and a to.
+
+     The consultation is booked here rather than on another page. Someone who
+     has just chosen seven cloths has made their decision; sending them
+     somewhere else to act on it is where the decision gets lost. -->
+<dialog class="bag" id="bag" aria-labelledby="bagH">
+  <div class="bag-in">
+    <header class="bag-head">
+      <p class="label muted" id="bagH">Your cloths</p>
+      <button class="bag-x" type="button" id="bagX" aria-label="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5"/>
+        </svg>
+      </button>
+    </header>
+
+    <ul class="bag-list" id="bagList"></ul>
+
+    <p class="bag-none" id="bagNone" hidden>
+      Nothing chosen yet. Add a cloth from the book and it will wait for you here.</p>
+
+    <div class="bag-book" id="bagBook">
+      <h2 class="bag-h">Book a consultation</h2>
+      <p class="bag-say">
+        No payment and no obligation. We will call to arrange a time, and the
+        cloths you chose come to the appointment with you.</p>
+
+      <form class="form enq" id="bagForm" novalidate>
+        <p class="which">
+          <span>What would you like to talk about?</span>
+          <span class="which-opts">
+            <label><input type="radio" name="bservice" value="Made to Measure" checked><span class="pill">Made to Measure</span></label>
+            <label><input type="radio" name="bservice" value="Wardrobe Management"><span class="pill">Wardrobe Management</span></label>
+          </span>
+        </p>
+
+        <div class="pair">
+          <p class="f">
+            <label for="b-fn">First name</label>
+            <input id="b-fn" type="text" autocomplete="given-name" required>
+            <span class="err" id="e-b-fn" aria-live="polite"></span>
+          </p>
+          <p class="f">
+            <label for="b-ln">Last name</label>
+            <input id="b-ln" type="text" autocomplete="family-name" required>
+            <span class="err" id="e-b-ln" aria-live="polite"></span>
+          </p>
+        </div>
+        <p class="f">
+          <label for="b-ph">Mobile number</label>
+          <input id="b-ph" type="tel" inputmode="tel" autocomplete="tel" required>
+          <span class="err" id="e-b-ph" aria-live="polite"></span>
+        </p>
+        <p class="f">
+          <label for="b-em">Email</label>
+          <input id="b-em" type="email" inputmode="email" autocomplete="email" required>
+          <span class="err" id="e-b-em" aria-live="polite"></span>
+        </p>
+
+        <div class="hp" aria-hidden="true">
+          <label for="b-company">Company</label>
+          <input id="b-company" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="send" id="bagSend">
+          <button class="cta cta--fill" type="submit">Book a consultation</button>
+        </p>
+        <p class="said" id="bagSaid" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="mark mark--monogram" aria-hidden="true"></span>
+        <p class="lede" style="max-width:22ch">Rooted in India. Made for the world.</p>
+      </div>
+      <div>
+        <p class="label muted" style="margin-bottom:var(--s2)">The house</p>
+        <ul>
+          <li><a href="tel:+918282826264" class="fig">+91 82828 26264</a></li>
+          <li><a href="mailto:prashanth@iamratan.co.in">prashanth@iamratan.co.in</a></li>
+          <li><a href="https://instagram.com/iamratanofficial" rel="noopener">@iamratanofficial</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label muted" style="margin-bottom:var(--s2)">Explore</p>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="bespoke.html">Bespoke</a></li>
+          <li><a href="journal.html">Journal</a></li>
+          <li><a href="house.html">About us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label muted" style="margin-bottom:var(--s2)">Visit</p>
+        <ul>
+          <li>Artisan Apparels</li>
+          <li>Linoy Lumina, Floor 1</li>
+          <li>Plot No. 233, Road No. 5</li>
+          <li>Kakatiya Hills, Guttala Begumpet</li>
+          <li>Madhapur, Hyderabad 500081</li>
+          <li><a href="https://iamratan.co.in" rel="noopener">iamratan.co.in</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="colophon label">
+      <span>© <span id="year">2026</span> I Am Ratan · Artisan Apparels</span>
+      <span><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="shipping.html">Shipping &amp; returns</a></span>
+      <span>Reclaim · Redefine · Resonate</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=1796898145"></script>
+<script src="assets/iar-house.js?v=1796898145"></script>
+<script src="assets/enquiry.js?v=1796898145"></script>
+<script>
+(function () {
+  'use strict';
+
+  var chsEl = document.getElementById('chs');
+  if (!chsEl) return;
+
+  var cards = [].slice.call(chsEl.querySelectorAll('.sw'));
+  var rail  = document.querySelector('.sift');
+  var sift  = document.getElementById('sift');
+  var siftN = document.getElementById('siftN');
+
+  /* The rail ships hidden. Filtering is an enhancement, and a row of controls
+     that do nothing is worse than no row at all, so it appears only once there
+     is something behind it. Without this script the page below is simply the
+     whole book, in order, which is a perfectly good cloth book. */
+  rail.removeAttribute('hidden');
+
+  function tally(n) { siftN.textContent = n + (n === 1 ? ' cloth' : ' cloths'); }
+
+  function sieve(fam) {
+    var n = 0;
+    cards.forEach(function (c) {
+      var on = fam === 'all' || c.getAttribute('data-fam') === fam;
+      c.hidden = !on;
+      if (!on) return;
+      n++;
+      /* It was below the fold a moment ago and is now the second card on the
+         page. Lazy was right then and is wrong now, so drop it and let the
+         plate load rather than leaving an empty frame. */
+      var img = c.querySelector('img[loading="lazy"]');
+      if (img) img.removeAttribute('loading');
+    });
+    tally(n);
+    [].forEach.call(sift.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-fam') === fam));
+    });
+    chsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function wire(root) {
+    if (!root) return;
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-fam]');
+      if (b) sieve(b.getAttribute('data-fam'));
+    });
+  }
+  wire(sift);
+  tally(cards.length);
+
+  /* ---------- the bag ----------
+     Kept in the browser so a reload, or a walk off to another page and back,
+     does not lose the choosing. Every read and write is guarded: a private
+     window can refuse storage outright, and a catalogue that throws because it
+     could not remember something is worse than one that forgets.
+
+     The key is unchanged from when this was a shortlist, so anybody who had
+     cloths put by still has them. */
+  var KEY = 'iar.cloth.kept';
+  var keeps = [];
+  try {
+    keeps = JSON.parse(localStorage.getItem(KEY) || '[]');
+    if (!Array.isArray(keeps)) keeps = [];
+  } catch (e) { keeps = []; }
+
+  var bagBtn  = document.getElementById('bagOpen');
+  var keptN   = document.getElementById('keptN');
+  var bagEl   = document.getElementById('bag');
+  var bagList = document.getElementById('bagList');
+  var bagNone = document.getElementById('bagNone');
+  var bagBook = document.getElementById('bagBook');
+  var buttons = [].slice.call(chsEl.querySelectorAll('.sw-keep'));
+  var SLOW    = window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 340;
+
+  function remember() {
+    try { localStorage.setItem(KEY, JSON.stringify(keeps)); } catch (e) {}
+  }
+
+  /* RATAN-008 names its own plate. Entries saved before the bag existed carry
+     no image, so derive rather than make them re-choose. */
+  function plateOf(k) {
+    if (k.img) return k.img;
+    return 'images/fabric/' + String(k.id).toLowerCase() + '.webp';
+  }
+
+  function drawList() {
+    bagList.textContent = '';
+    keeps.forEach(function (k) {
+      var li = document.createElement('li');
+      li.className = 'bag-row';
+
+      var plate = document.createElement('span');
+      plate.className = 'bag-plate';
+      var img = document.createElement('img');
+      img.src = plateOf(k); img.alt = ''; img.width = 720; img.height = 480;
+      img.loading = 'lazy'; img.decoding = 'async';
+      plate.appendChild(img);
+
+      var txt = document.createElement('span');
+      txt.className = 'bag-txt';
+      var id = document.createElement('span');
+      id.className = 'bag-id'; id.textContent = k.id;
+      var nm = document.createElement('span');
+      nm.className = 'bag-nm'; nm.textContent = k.name;
+      txt.appendChild(id); txt.appendChild(nm);
+
+      var rm = document.createElement('button');
+      rm.type = 'button'; rm.className = 'bag-rm';
+      rm.setAttribute('data-rm', k.id);
+      rm.setAttribute('aria-label', 'Remove ' + k.name);
+      rm.textContent = 'Remove';
+
+      li.appendChild(plate); li.appendChild(txt); li.appendChild(rm);
+      bagList.appendChild(li);
+    });
+    var empty = keeps.length === 0;
+    bagNone.hidden = !empty;
+    bagBook.hidden = empty;
+  }
+
+  function drawKept() {
+    buttons.forEach(function (b) {
+      var on = keeps.some(function (k) { return k.id === b.getAttribute('data-id'); });
+      b.setAttribute('aria-pressed', String(on));
+      b.querySelector('.sw-keep-t').textContent = on ? 'Added' : 'Add';
+    });
+    bagBtn.hidden = keeps.length === 0;
+    keptN.textContent = keeps.length + (keeps.length === 1 ? ' cloth' : ' cloths');
+    drawList();
+  }
+
+  function drawViewKeep() {
+    var vk = document.getElementById('viewKeep');
+    if (!vk) return;
+    var on = keeps.some(function (k) { return k.id === vk.getAttribute('data-id'); });
+    vk.setAttribute('aria-pressed', String(on));
+    vk.textContent = on ? 'Added' : 'Add this cloth';
+  }
+
+  function drop(id) {
+    var at = -1;
+    keeps.forEach(function (k, i) { if (k.id === id) at = i; });
+    if (at >= 0) keeps.splice(at, 1);
+    remember(); drawKept(); drawViewKeep();
+    if (keeps.length === 0 && bagEl && bagEl.open) closeBag();
+  }
+
+  function toggle(b) {
+    var id = b.getAttribute('data-id');
+    /* pressing an added cloth takes it out, and that must NOT open the panel:
+       emptying the bag from inside it would slam the thing open again */
+    if (keeps.some(function (k) { return k.id === id; })) { drop(id); return; }
+    keeps.push({ id: id, name: b.getAttribute('data-name'),
+                 img: 'images/fabric/' + id.toLowerCase() + '.webp' });
+    remember(); drawKept(); drawViewKeep();
+    openBag();
+  }
+
+  chsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.sw-keep');
+    if (b) toggle(b);
+  });
+  bagList.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rm]');
+    if (b) drop(b.getAttribute('data-rm'));
+  });
+  drawKept();
+
+  /* ---------- opening and closing ----------
+     The transition needs a from as well as a to, and a dialog has no from
+     until it is open, so the class goes on one frame later. Closing waits the
+     same length before close(), so the panel leaves the way it arrived. */
+  function openBag() {
+    if (!bagEl || typeof bagEl.showModal !== 'function') return;
+    if (bagEl.open) return;                 /* showModal on an open dialog throws */
+    /* a booking was sent and then more cloth was chosen: give them the form back */
+    var send = document.getElementById('bagSend');
+    var said = document.getElementById('bagSaid');
+    if (send) send.hidden = false;
+    if (said) { said.textContent = ''; said.className = 'said'; }
+    /* never two dialogs at once: looking closely is finished, now they choose */
+    var v = document.getElementById('view');
+    if (v && v.open) v.close();
+    bagEl.showModal();
+    requestAnimationFrame(function () { bagEl.classList.add('bag--in'); });
+  }
+  function closeBag() {
+    if (!bagEl || !bagEl.open) return;
+    bagEl.classList.remove('bag--in');
+    setTimeout(function () { if (bagEl.open) bagEl.close(); }, SLOW);
+  }
+
+  bagBtn.addEventListener('click', openBag);
+  if (bagEl) {
+    document.getElementById('bagX').addEventListener('click', closeBag);
+    /* escape: take it over, so the panel slides out rather than vanishing */
+    bagEl.addEventListener('cancel', function (e) { e.preventDefault(); closeBag(); });
+    bagEl.addEventListener('click', function (e) { if (e.target === bagEl) closeBag(); });
+  }
+
+  /* ---------- booking, here, with the cloths in hand ----------
+     Someone who has just chosen seven cloths has made their decision. Sending
+     them to another page to act on it is where the decision gets lost. The
+     rules and the destination are assets/enquiry.js, shared with the booking
+     form on bespoke.html, so neither can drift from the other. */
+  (function () {
+    var form = document.getElementById('bagForm');
+    if (!form || !window.IAR || !IAR.enquiry) return;
+
+    var send = document.getElementById('bagSend');
+    var said = document.getElementById('bagSaid');
+    var F = IAR.enquiry.fields().map(function (f) {
+      return { id: 'b-' + f.key, key: f.key, label: f.label, test: f.test, why: f.why };
+    });
+
+    function mark(f, ok) {
+      document.getElementById(f.id).setAttribute('aria-invalid', String(!ok));
+      document.getElementById('e-' + f.id).textContent = ok ? '' : f.why;
+    }
+    F.forEach(function (f) {
+      var el = document.getElementById(f.id);
+      el.addEventListener('input', function () {
+        if (el.getAttribute('aria-invalid') === 'true' && f.test(el.value.trim())) mark(f, true);
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      said.textContent = ''; said.className = 'said';
+
+      var bad = null;
+      F.forEach(function (f) {
+        var ok = f.test(document.getElementById(f.id).value.trim());
+        mark(f, ok);
+        if (!ok && !bad) bad = f;
+      });
+      if (bad) {
+        document.getElementById(bad.id).focus();
+        said.textContent = 'Check the ' + bad.label + ' and try again.';
+        said.className = 'said bad';
+        return;
+      }
+      if (document.getElementById('b-company').value) return;  /* a bot filled the honeypot */
+
+      var v = {};
+      F.forEach(function (f) { v[f.key] = document.getElementById(f.id).value.trim(); });
+      var r = form.querySelector('input[name="bservice"]:checked');
+      v.service = r ? r.value : 'Not stated';
+      v.cloth = keeps.map(function (k) { return k.id + ' ' + k.name; }).join(', ');
+
+      send.setAttribute('aria-busy', 'true');
+      IAR.enquiry.send(v).then(function (res) {
+        send.removeAttribute('aria-busy');
+        said.textContent = res.message;
+        said.className = 'said ' + (res.ok ? 'ok' : 'bad');
+        /* the asking is done: the form goes, what they chose stays on screen */
+        if (res.ok) form.reset();
+        if (res.ok) send.hidden = true;
+      });
+    });
+  })();
+
+  /* ---------- the full view ---------- */
+  var dlg = document.getElementById('view');
+  /* Without <dialog> the cards stay plain links to the full plate, which is a
+     perfectly good way to look at a piece of cloth. */
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+
+  var vimg  = document.getElementById('viewImg');
+  var vname = document.getElementById('viewName');
+  var vmeta = document.getElementById('viewMeta');
+  var vkeep = document.getElementById('viewKeep');
+  var prev  = document.getElementById('viewPrev');
+  var next  = document.getElementById('viewNext');
+  var at = -1;
+
+  function onShow() {
+    return cards.filter(function (c) { return !c.hidden; });
+  }
+
+  function open(card) {
+    var a = card.querySelector('.sw-a');
+    var shown = onShow();
+    at = shown.indexOf(card);
+
+    /* The card's own plate is already decoded, so it goes up at once and the
+       viewer never opens onto an empty frame. The 1400 wide version replaces
+       it when it arrives, and the guard means a fast walk through the book
+       with the arrows cannot let a slow one land on top of a newer one. */
+    var thumb = a.querySelector('img');
+    var want  = a.getAttribute('href');
+    vimg.src = thumb.currentSrc || thumb.src;
+    vimg.alt = thumb.alt;
+    vimg.setAttribute('data-want', want);
+    var big = new Image();
+    big.onload = function () {
+      if (vimg.getAttribute('data-want') === want) vimg.src = want;
+    };
+    big.src = want;
+
+    vmeta.textContent = a.getAttribute('data-id') + ' · ' + a.getAttribute('data-fam');
+    vname.textContent = a.getAttribute('data-name');
+    /* Looking closely is when the decision gets made, so the viewer keeps a
+       cloth too. There is one route to the form, the rail, rather than a
+       second button here doing nearly the same thing. */
+    vkeep.setAttribute('data-id', a.getAttribute('data-id'));
+    vkeep.setAttribute('data-name', a.getAttribute('data-name'));
+    drawViewKeep();
+
+    prev.disabled = at <= 0;
+    next.disabled = at >= shown.length - 1;
+    if (!dlg.open) dlg.showModal();
+  }
+
+  function step(d) {
+    var shown = onShow();
+    var to = at + d;
+    if (to >= 0 && to < shown.length) open(shown[to]);
+  }
+
+  chsEl.addEventListener('click', function (e) {
+    var a = e.target.closest('.sw-a');
+    if (!a) return;
+    /* a middle click, or cmd-click, still opens the plate in its own tab */
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    open(a.closest('.sw'));
+  });
+
+  vkeep.addEventListener('click', function () { toggle(vkeep); });
+  prev.addEventListener('click', function () { step(-1); });
+  next.addEventListener('click', function () { step(1); });
+  document.getElementById('viewX').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); step(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  });
+})();
+</script>
+<script src="assets/nav.js?v=1796898145"></script>
+</body>
+</html>

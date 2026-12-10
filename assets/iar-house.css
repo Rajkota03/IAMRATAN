@@ -218,50 +218,22 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
   border-bottom:1px solid var(--hair)}
 .top>:first-child{justify-self:start}
 .top>:last-child{justify-self:end}
-.mark{width:36px;aspect-ratio:716/478;display:block;background:var(--mark);
-  -webkit-mask:url('mark-badger.png') no-repeat center/contain;
-  mask:url('mark-badger.png') no-repeat center/contain}
+.mark{width:36px;aspect-ratio:1052/706;display:block;background:var(--mark);
+  -webkit-mask:url('mark-wordmark.webp') no-repeat center/contain;
+  mask:url('mark-wordmark.webp') no-repeat center/contain}
 
-/* ---------- the mark, in three layers ----------
-   The monogram was one flat PNG. It is now split by connected-component analysis
-   into letterforms, badger body and badger head, each exported as an alpha mask
-   so every layer still paints in currentColor and follows the ground.
-
-   The badger in the finished mark is already looking back over its shoulder —
-   that IS the logo. So the animation earns that pose rather than inventing one:
-   the badger walks in with its head forward, stops, and turns to look back.
-   Head and body overlap by twelve pixels so the neck never opens a seam. */
+/* ---------- the mark ----------
+   One flat shape, so one mask, painted in currentColor so the mark follows
+   whatever ground it sits on. This was three stacked layers back when the mark
+   was letterforms plus an animal whose head turned to look back; the wordmark
+   has nothing to articulate, so the extra layers, the filmed walk-in and
+   assets/mark.js all went with it. */
 .mk{position:relative;display:block;width:var(--mkw);
-  aspect-ratio:526/353;color:var(--mark)}
-/* Only the three masked layers take the fill. .mk-badger is a positioning
-   wrapper — giving it currentColor with no mask painted a solid block over the
-   whole mark, which is exactly what it did the first time. */
-.mk-letters,.mk-body,.mk-head{position:absolute;inset:0;display:block;
-  background:currentColor;
-  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
-  -webkit-mask-position:center;mask-position:center;
-  -webkit-mask-size:contain;mask-size:contain}
-/* The whole wordmark is one flat shape, so it is one mask. The badger's body
-   and head were separate layers only so the head could turn; with no badger
-   in the mark there is nothing to articulate, and painting them would stack
-   the old logo underneath the new one. */
-.mk-letters{-webkit-mask-image:url('mark-wordmark.webp');mask-image:url('mark-wordmark.webp')}
-.mk-body,.mk-head,.mk-badger{display:none}
-
-/* The filmed walk-in and the three reactions were the badger's — it walked in,
-   shook, glanced back. The wordmark has no badger to animate, so the clips,
-   the idle glance and assets/mark.js all go with it. The files are still in
-   assets/ and in the history: if the house wants the mark to arrive rather
-   than simply be there, it is a new piece of film against this wordmark, not
-   a revival of these. */
+  aspect-ratio:1052/706;color:var(--mark)}
+.mk-letters{position:absolute;inset:0;display:block;background:currentColor;
+  -webkit-mask:url('mark-wordmark.webp') no-repeat center/contain;
+  mask:url('mark-wordmark.webp') no-repeat center/contain}
 .markwrap{-webkit-tap-highlight-color:transparent}
-
-@media(prefers-reduced-motion:reduce){
-  .mk-letters,.mk-badger,.mk-head,.mk-body,.mk-clip{animation:none!important;
-    transition:none!important}
-  .mk-head{transform:rotate(0)}
-  .mk-clip{display:none}
-}
 .nav{display:flex;gap:var(--s5)}
 .nav a{position:relative;padding-block:var(--s0)}
 .nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
@@ -704,3 +676,54 @@ a.shot:hover img{transform:scale(1.03)}
   .snap,.snap.in,.rise,.rise.in{transform:none;opacity:1;transition:none}
   a.shot:hover img{transform:none}
 }
+
+/* ---------- the enquiry form ----------
+   Lived in bespoke.html until the cloth book grew a form of its own. Two
+   copies of a form is two places to paste the Web3Forms key, and whoever
+   pastes it will paste it once. One definition, both pages.
+
+   label   13px, sitting close to its own input rather than floating
+   rows    17px apart: enough to separate, not enough to drift
+   error   takes no space until there is something to say
+
+   Every rule is scoped to .enq. Unscoped, .f and .said reached the sign-in on
+   admin.html and the one on account.html, which ask for a password and were
+   never part of this: moving CSS into a shared sheet must not restyle pages
+   that did not ask for it.                                                   */
+.enq{display:grid;gap:var(--s3)}
+.enq .pair{display:grid;gap:var(--s2);grid-template-columns:1fr 1fr}
+.enq .f{display:grid;gap:var(--s0);margin:0}
+.enq .f label{font-size:.8125rem;color:var(--muted);line-height:1.3}
+.enq .f input{width:100%;background:var(--room);border:1px solid var(--hair);
+  padding:0 var(--s2);min-height:2.875rem;font-size:1rem;color:var(--ink);
+  transition:border-color .25s var(--settle)}
+.enq .f input:focus{outline:0;border-color:var(--ink)}
+.enq .f input[aria-invalid="true"]{border-color:var(--claret)}
+/* no min-height: an empty error is not a layout feature */
+.enq .f .err{font-size:.75rem;line-height:1.4;color:var(--claret)}
+.enq .f .err:empty{display:none}
+/* the honeypot. Real people never see it, so anything typed into it is a bot */
+.enq .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.enq .which{display:grid;gap:var(--s1);margin:0}
+.enq .which > span{font-size:.8125rem;color:var(--muted)}
+.enq .which-opts{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.enq .which input{position:absolute;opacity:0;pointer-events:none}
+.enq .which span.pill{display:inline-flex;align-items:center;min-height:2.6rem;
+  border:1px solid var(--hair);border-radius:2rem;padding:0 var(--s3);
+  font-size:.85rem;cursor:pointer;
+  transition:background-color .25s var(--settle),border-color .25s var(--settle),
+             color .25s var(--settle)}
+.enq .which label:hover span.pill{border-color:currentColor}
+.enq .which input:focus-visible + span.pill{outline:2px solid currentColor;outline-offset:3px}
+.enq .which input:checked + span.pill{background:var(--ink);color:var(--room);
+  border-color:var(--ink)}
+
+.enq .send{margin:var(--s1) 0 0}
+.enq .send .cta{width:100%;min-height:3.125rem;display:inline-flex;
+  align-items:center;justify-content:center;font-size:.75rem}
+.enq .send[aria-busy="true"] .cta{opacity:.55;pointer-events:none}
+.enq .said{margin:var(--s2) 0 0;font-size:.94rem;line-height:1.55}
+.enq .said:empty{display:none}
+.enq .said.ok{color:var(--ink)}
+.enq .said.bad{color:var(--claret)}

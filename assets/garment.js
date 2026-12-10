@@ -214,30 +214,13 @@
   }
 
   /* ---- the mark -------------------------------------------------------- */
-  /* Small, unbothered, impossible to intimidate. One colour, no effects.
-     The mantle and the eye are cut out of the same path with evenodd, so the
-     badger sits on any ground without a second fill. */
-  /* A honey badger is a big blunt head, a long flat back and a short thick tail.
-     Get the tail wrong and it reads as a rodent, which is the opposite of the
-     point: small, unbothered, impossible to intimidate. */
-  var BADGER =
-    'M128 30 C127 22 121 16 112 13 C107 7 99 4 92 5 ' +
-    'C89 1 81 1 79 6 C78 9 79 12 81 14 C72 10 62 8 52 8 ' +
-    'C39 8 27 11 19 16 C15 10 8 6 2 6 C2 13 5 20 11 25 ' +
-    'C8 33 9 43 14 51 C24 57 40 60 56 59 C71 58 85 54 96 48 ' +
-    'C107 45 117 41 124 37 C128 35 129 33 128 30 Z ' +
-    /* mantle, cut out — a hairline from the crown to the tail base */
-    'M20 22 C29 17 41 14 55 14 C68 14 79 16 87 20 L85 25 ' +
-    'C77 21 67 19 55 19 C42 19 31 22 23 27 Z ' +
-    'M104 16 a2.3 2.3 0 1 0 0.01 0 Z';
-
-  /* Short and set wide. The animal is built low to the ground. */
-  var LEGS = [
-    'M22 46 L33 49 L32 62 L21 61 Z',
-    'M39 52 L49 54 L48 63 L38 63 Z',
-    'M67 54 L77 53 L76 63 L66 63 Z',
-    'M84 49 L94 46 L93 61 L83 62 Z'
-  ];
+  /* The house mark is the signature wordmark, which is artwork rather than
+     geometry, so it arrives as an alpha mask painted in the inherited colour.
+     An <svg> wrapper, not a bare <img>, because every caller already styles
+     `.mark svg` for width and fill; a mask with mask-type:alpha keeps `fill`
+     working exactly as it did when this drew paths. */
+  var MARK_SRC = 'assets/mark-wordmark.webp';
+  var MARK_W = 1052, MARK_H = 706;
 
   function mark(opts) {
     opts = opts || {};
@@ -245,11 +228,15 @@
     var cls = opts.className ? ' class="' + opts.className + '"' : '';
     var label = opts.label === false ? ' aria-hidden="true"'
       : ' role="img" aria-label="I Am Ratan"';
-    var o = ['<svg' + cls + ' viewBox="0 0 132 66" fill="' + fill + '"' + label + '>'];
-    LEGS.forEach(function (d) { o.push('<path d="' + d + '"/>'); });
-    o.push('<path fill-rule="evenodd" d="' + BADGER + '"/>');
-    o.push('</svg>');
-    return o.join('');
+    var id = 'iar-mk-' + (++uid);
+    var box = ' width="' + MARK_W + '" height="' + MARK_H + '"';
+    return '<svg' + cls + ' viewBox="0 0 ' + MARK_W + ' ' + MARK_H + '" fill="' + fill + '"' + label + '>'
+         +   '<mask id="' + id + '" maskUnits="userSpaceOnUse" x="0" y="0"' + box
+         +     ' style="mask-type:alpha">'
+         +     '<image href="' + MARK_SRC + '" x="0" y="0"' + box + '/>'
+         +   '</mask>'
+         +   '<rect x="0" y="0"' + box + ' mask="url(#' + id + ')"/>'
+         + '</svg>';
   }
 
   /* A flat swatch of the cloth itself, for index rails and colour grids. */
